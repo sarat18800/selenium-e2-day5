@@ -20,6 +20,8 @@
         <restassured.version>5.5.0</restassured.version>
         <h2.version>2.2.224</h2.version>
         <appium.version>9.3.0</appium.version>
+        <!-- Default suite: override with -Dsuite=testng-mobile.xml for mobile only -->
+        <suite>testng.xml</suite>
     </properties>
 
     <dependencyManagement>
@@ -119,7 +121,7 @@
                 <version>3.5.2</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                        <suiteXmlFile>${suite}</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>
