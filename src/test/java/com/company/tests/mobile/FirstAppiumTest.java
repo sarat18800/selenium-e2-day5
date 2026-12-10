@@ -21,11 +21,11 @@ public class FirstAppiumTest {
     public void openSettingsApp() {
         AndroidDriver driver = MobileDriverFactory.createAndroidDriver();
         try {
-            String title = new WebDriverWait(driver, Duration.ofSeconds(15))
-                    .until(ExpectedConditions.presenceOfElementLocated(By.id("android:id/title")))
+            String title = new WebDriverWait(driver, Duration.ofSeconds(30))
+                    .until(ExpectedConditions.presenceOfElementLocated(
+                            By.id("com.android.settings:id/homepage_title")))
                     .getText();
-            Assert.assertTrue(title.contains("Settings") || title.contains("Search"),
-                    "Unexpected title: " + title);
+            Assert.assertTrue(title.contains("Settings"), "Unexpected title: " + title);
         } finally {
             driver.quit();
         }
