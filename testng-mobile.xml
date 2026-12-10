@@ -1,7 +1,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
   MOBILE suite - runs ONLY with prerequisites:
-  1) Appium server:  appium --port=4723
+  1) Appium server:  appium on port 4723
   2) Android emulator or real device connected (adb devices shows it)
   3) Check mobile.* settings in src/main/resources/config/qa.properties
   Run:  mvn test -Dsuite=testng-mobile.xml   (or right-click > Run)
