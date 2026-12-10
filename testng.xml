@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Run: right-click > Run  OR  mvn test -->
+<suite name="Selenium E2 Day 3">
+    <test name="Cucumber BDD">
+        <classes>
+            <class name="com.company.cucumber.runners.TestRunner"/>
+        </classes>
+    </test>
+    <test name="API - RestAssured">
+        <classes>
+            <class name="com.company.tests.api.BookingApiTest"/>
+            <class name="com.company.tests.db.DbJdbcTest"/>
+        </classes>
+    </test>
+</suite>

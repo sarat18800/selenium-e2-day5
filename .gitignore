@@ -1,0 +1,5 @@
+target/
+logs/
+/screenshots/
+.idea/
+*.iml
