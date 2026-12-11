@@ -25,6 +25,8 @@ public final class MobileDriverFactory {
                     .setAppPackage(ConfigReader.get("mobile.app.package"))
                     .setAppActivity(ConfigReader.get("mobile.app.activity"))
                     .setNoReset(true);
+            // Fresh emulator boots can sit on the lock screen - let the driver dismiss it at session start.
+            options.setCapability("appium:unlockType", "pin");
             return new AndroidDriver(new URL(ConfigReader.get("mobile.server.url")), options);
         } catch (Exception e) {
             throw new RuntimeException("Cannot create AndroidDriver - is the Appium server running "

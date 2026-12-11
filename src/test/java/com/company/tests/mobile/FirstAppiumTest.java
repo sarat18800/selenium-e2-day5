@@ -23,10 +23,24 @@ public class FirstAppiumTest {
         AndroidDriver driver = MobileDriverFactory.createAndroidDriver();
         try {
             try {
+                // MENU key dismisses a swipe lock screen (same effect as adb keyevent 82).
+                // Send MENU (82): dismisses a swipe lock screen, same as adb keyevent 82.
+                try { driver.executeScript("mobile: pressKey", Map.of("keycode", 82)); } catch (Exception ignored) {}
+                try { driver.executeScript("mobile: pressButton", Map.of("button", "MENU")); } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+                // device already unlocked - fine
+            }
+            try {
                 // A freshly booted emulator can sit on the lock screen - dismiss it so the app shows.
                 driver.executeScript("mobile: unlock", Map.of("type", "pin"));
             } catch (Exception ignored) {
                 // already unlocked - fine
+            }
+            try {
+                // Make sure Settings is the foreground app even if the session started behind the lock screen.
+                driver.activateApp("com.android.settings");
+            } catch (Exception ignored) {
+                // wait below will report the real problem if the app is not showing
             }
             String title = new WebDriverWait(driver, Duration.ofSeconds(60))
                     .until(ExpectedConditions.presenceOfElementLocated(
