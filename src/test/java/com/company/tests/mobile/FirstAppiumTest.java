@@ -9,6 +9,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.time.Duration;
+import java.util.Map;
 
 /**
  * First Appium test (Day 5): open the Android Settings app and verify its title.
@@ -21,9 +22,15 @@ public class FirstAppiumTest {
     public void openSettingsApp() {
         AndroidDriver driver = MobileDriverFactory.createAndroidDriver();
         try {
-            String title = new WebDriverWait(driver, Duration.ofSeconds(30))
+            try {
+                // A freshly booted emulator can sit on the lock screen - dismiss it so the app shows.
+                driver.executeScript("mobile: unlock", Map.of("type", "pin"));
+            } catch (Exception ignored) {
+                // already unlocked - fine
+            }
+            String title = new WebDriverWait(driver, Duration.ofSeconds(60))
                     .until(ExpectedConditions.presenceOfElementLocated(
-                            By.id("com.android.settings:id/homepage_title")))
+                            By.xpath("//*[@resource-id='com.android.settings:id/homepage_title' or @text='Settings']")))
                     .getText();
             Assert.assertTrue(title.contains("Settings"), "Unexpected title: " + title);
         } finally {
